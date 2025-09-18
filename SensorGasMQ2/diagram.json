@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "author": "Naila Sahda",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": -45.3,
+      "left": -185,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": -90,
+      "left": 32.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_yellow",
+      "top": -138,
+      "left": 51.8,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -186,
+      "left": 80.6,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -64.8,
+      "left": 203.4,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["gas1:GND", "esp:GND.2", "black", []],
+    ["gas1:VCC", "esp:3V3", "red", []],
+    ["gas1:AOUT", "esp:34", "green", []],
+    ["gas1:DOUT", "esp:35", "green", []],
+    ["led_red:A", "esp:23", "red", []],
+    ["led_red:C", "esp:GND.2", "black", []],
+    ["led_yellow:A", "esp:19", "yellow", []],
+    ["led_yellow:C", "esp:GND.2", "black", []],
+    ["led_green:A", "esp:18", "green", []],
+    ["led_green:C", "esp:GND.2", "black", []],
+    ["bz1:2", "esp:22", "green", []],
+    ["bz1:1", "esp:GND.2", "black", []]
+  ],
+  "dependencies": {}
+}
